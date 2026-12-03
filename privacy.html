@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="Learn what information SafeCity collects for civic incident reporting and how report tracking works.">
+<title>Privacy Notice — SafeCity</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="logo.svg" alt=""><span>SafeCity<small>CIVIC RESPONSE NETWORK</small></span></a>
+    <nav class="navlinks"><a href="index.html#how">How it works</a><a href="index.html#report">Submit a report</a><a href="index.html#track">Track a report</a></nav>
+    <div class="nav-actions"><a class="btn btn-primary" href="index.html#report">Make a report ↗</a></div>
+  </div>
+</header>
+<main class="section">
+  <div class="container">
+    <div class="section-head"><span class="kicker">Transparency</span><h1>Privacy notice</h1><p>How information is handled when you use the SafeCity demonstration platform.</p></div>
+    <div class="surface privacy-document">
+      <div class="notice info">SafeCity is a university demonstration project, not an official government or emergency-service platform. Do not submit highly sensitive personal information.</div>
+      <h2>Information collected</h2>
+      <p>When you submit a report, SafeCity stores the reporter name and email address, incident category, priority, location, description, submission time and report status. If you select a point on the map or use your device location, the corresponding coordinates are also stored. Browser location is used only after you choose the location control and grant permission.</p>
+      <h2>Why information is used</h2>
+      <p>The information is used to create the incident record, allow authorized project administrators to review it, and let the reporter check the report status using the report reference and private tracking code.</p>
+      <h2>Who can view a report</h2>
+      <p>Authorized SafeCity administrators can view report details, including the reporter's contact information. Public report tracking requires both the report reference and the private tracking code. The tracking response does not display the reporter's name or email address.</p>
+      <h2>Private tracking code</h2>
+      <p>A private tracking code is generated when a report is submitted. SafeCity stores a cryptographic hash of that code rather than the original code. The code is shown once after submission. Keep it somewhere safe; administrators cannot recover it if it is lost.</p>
+      <h2>Email and notifications</h2>
+      <p>SafeCity does not currently send email notifications or messages to emergency agencies. Providing an email address does not mean that an email confirmation or status alert will be sent.</p>
+      <h2>Retention and project status</h2>
+      <p>This demonstration does not currently implement an automated data-retention or deletion schedule. Project administrators are responsible for managing stored records under the applicable university project requirements. The platform is not designed for life-critical use.</p>
+      <h2>Safety</h2>
+      <p>For immediate danger, contact your local emergency service directly. Do not wait for a SafeCity report to be reviewed. Share only the information needed to describe the incident, and do not put yourself or others at risk to collect details.</p>
+      <p class="muted privacy-updated">This notice describes the current functionality of the SafeCity demonstration and should be reviewed by the project owner before any public or institutional production use.</p>
+      <a class="btn btn-primary" href="index.html">Return to SafeCity</a>
+    </div>
+  </div>
+</main>
+<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img src="logo.svg" alt=""><span>SafeCity<small>CIVIC RESPONSE NETWORK</small></span></a><p>Thoughtful civic reporting. Clearer incident visibility. Stronger community coordination.</p></div><div><b style="color:white">Explore</b><p><a href="index.html#report">Submit a report</a><br><a href="index.html#track">Track a report</a><br><a href="admin.html">Operations portal</a></p></div></div><div class="footer-bottom"><span>© <span id="year"></span> SafeCity · University project demonstration</span><span>Not an emergency service · No dispatch connection</span></div></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
