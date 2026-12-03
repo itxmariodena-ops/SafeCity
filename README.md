@@ -9,7 +9,7 @@ The public-facing product name is **SafeCity**. The public brand is SafeCity. In
 ## What's included
 
 - Responsive citizen portal and new SafeCity visual identity (custom SVG logo and favicon).
-- Incident reporting with category, priority, location, description and optional contact details.
+- Incident reporting with category, priority, location, description, and required reporter full name and email.
 - Interactive OpenStreetMap location picker and browser geolocation (optional; requires user permission).
 - Supabase PostgreSQL persistence shared across devices.
 - Private tracking credentials: a random token is generated in the browser; only its SHA-256 hash is stored in the database.
@@ -22,13 +22,13 @@ The public-facing product name is **SafeCity**. The public brand is SafeCity. In
 
 ## Zero-cost architecture
 
-- **Hosting:** Cloudflare Pages free plan for the static frontend.
+- **Hosting:** Cloudflare Workers static deployment (current public URL uses the `workers.dev` hostname).
 - **Database and authentication:** Supabase free plan.
 - **Map:** Leaflet + OpenStreetMap tiles.
 - **Fonts:** Google Fonts (DM Sans and Manrope).
 - **Icons and logo:** Inline SVG / custom SVG assets.
 
-No paid domain is required. Use the free `*.pages.dev` address provided by Cloudflare Pages. Free-plan quotas, availability and provider policies can change; check the providers' current plan pages before deployment. This project does not require a paid API or a paid domain.
+The current live site is https://safecity.itx-mario-dena.workers.dev/. It uses a Cloudflare-provided `workers.dev` hostname, so no paid domain is required. Free-plan quotas, availability and provider policies can change; check current provider terms before relying on them.
 
 ## 1. Create the Supabase project
 
@@ -75,23 +75,19 @@ python -m http.server 8000
 
 Open http://localhost:8000. Configure the Supabase URL/key first. The map may require internet access to load OpenStreetMap tiles.
 
-## 4. Deploy free on Cloudflare Pages
+## 4. Current Cloudflare deployment
 
-1. Put the contents of this folder in a GitHub repository (the `index.html` file must be at the repository root).
-2. Sign in to Cloudflare → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-3. Select the repository.
-4. Choose the framework preset **None**.
-5. Set the build command to blank / no build command.
-6. Set the build output directory to `/` (repository root).
-7. Deploy. Cloudflare provides a free `your-project.pages.dev` address.
-8. In Supabase **Authentication → URL Configuration**, set the Site URL to your deployed `https://...pages.dev` URL and add that URL to the allowed redirect URLs. (The current app uses email/password sign-in, but keeping the project URL configured is good practice.)
-
-For updates, push commits to the connected GitHub branch; Cloudflare Pages will rebuild and publish the static files.
+- Public portal: https://safecity.itx-mario-dena.workers.dev/
+- Operations portal: https://safecity.itx-mario-dena.workers.dev/admin
+- The live hostname is a Cloudflare Worker (`workers.dev`), not a `pages.dev` URL.
+- This repository currently contains no `wrangler.toml` / `wrangler.jsonc` deployment configuration and no GitHub Actions deployment workflow. Therefore, do not assume that a GitHub commit automatically updates the live Worker.
+- Publish frontend changes using the existing SafeCity Worker deployment configuration in the Cloudflare dashboard. Verify the Worker and its static asset configuration before changing deployment settings; do not create a replacement deployment blindly.
+- Database migrations are applied separately to the linked Supabase project. Updating a SQL file in GitHub does not apply it to Supabase automatically.
 
 ## 5. Security model
 
 - Public visitors cannot select report rows directly from the database.
-- Public report creation is restricted to the `submit_civora_report` database function, which validates accepted values.
+- Public report creation is restricted to the `submit_civora_report` database function, which validates accepted values and requires reporter name and email.
 - Public report tracking uses the report reference **and** a high-entropy private tracking token. The database stores only the token hash.
 - Administrator access uses Supabase Auth plus a database-backed `profiles.role = 'admin'` check and Row Level Security.
 - Admin status changes are written to `report_status_history`.
@@ -124,7 +120,7 @@ SafeCity/
 ## Troubleshooting
 
 - **“Connect your free Supabase project first”** — replace placeholders in `config.js`.
-- **Admin sign-in works but access is denied** — verify the authenticated user's UUID has a row in `public.profiles` with `role = 'admin'`.
+- **Admin sign-in works but access is denied** — verify the authenticated user's UUID has a row in `public.profiles` with `role = 'admin'`, and confirm the authenticated role has the required table grants. RLS still restricts the rows to the signed-in admin.
 - **Reports do not appear in the admin console** — check that `schema.sql` ran successfully and the admin user has the correct role.
 - **Realtime does not refresh** — confirm `reports` is included in the `supabase_realtime` publication; the SQL script attempts to add it.
 - **A citizen cannot track a report** — both the exact report reference and private tracking token are required. The token is shown once after submission; it cannot be recovered by an administrator from the database because only its hash is stored.
