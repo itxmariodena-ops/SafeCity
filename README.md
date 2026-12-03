@@ -109,20 +109,16 @@ OpenStreetMap map tiles are provided under the OpenStreetMap tile usage policy a
 
 ```text
 SafeCity/
-├── index.html                 # Public citizen portal
-├── admin.html                 # Restricted operations console
-├── README.md                  # Setup and deployment guide
-├── assets/
-│   ├── styles.css             # Shared design system and responsive styles
-│   ├── logo.svg               # SafeCity logo
-│   └── favicon.svg
-├── js/
-│   ├── config.js              # Supabase URL + anon key placeholders
-│   ├── client.js              # Shared client utilities
-│   ├── public.js              # Reporting, map and tracking flows
-│   └── admin.js               # Authentication, reports and realtime updates
-└── supabase/
-    └── schema.sql             # Tables, RLS, RPCs, triggers and realtime
+├── index.html
+├── admin.html
+├── styles.css
+├── logo.svg
+├── favicon.svg
+├── config.js
+├── client.js
+├── public.js
+├── admin.js
+└── schema.sql
 ```
 
 ## Troubleshooting
