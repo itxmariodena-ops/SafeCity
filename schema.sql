@@ -93,6 +93,11 @@ drop policy if exists "Admins can read report history" on public.report_status_h
 create policy "Admins can read report history" on public.report_status_history for select to authenticated
 using (exists (select 1 from public.profiles p where p.id = (select auth.uid()) and p.role = 'admin'));
 
+-- Table privileges make the Data API endpoints available; RLS above still limits rows/actions.
+grant select on table public.profiles to authenticated;
+grant select, update on table public.reports to authenticated;
+grant select on table public.report_status_history to authenticated;
+
 -- Public submission is performed through this constrained RPC, not direct table access.
 create or replace function public.submit_civora_report(
   p_category text,
@@ -146,67 +151,6 @@ begin
   v_ref := 'CIV-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));
   insert into public.reports(report_ref,tracking_hash,category,severity,location,description,contact_name,contact_email,latitude,longitude)
   values(v_ref,p_tracking_hash,p_category,p_severity,trim(p_location),trim(p_description),trim(p_contact_name),trim(p_contact_email),p_latitude,p_longitude)
-  returning id into v_id;
-  return jsonb_build_object('report_ref',v_ref,'id',v_id,'status','Received');
-end;
-$$;
-
--- Only the matching tracking hash can retrieve a citizen-facing report summary.
-create or replace function public.track_civora_report(p_report_ref text,p_tracking_hash text)
-returns jsonb
-language sql
-security definer
-set search_path = public
-as $$
-  select jsonb_build_object(
-    'report_ref',r.report_ref,'category',r.category,'severity',r.severity,
-    'location',r.location,'description',r.description,'status',r.status,
-    'created_at',r.created_at,'updated_at',r.updated_at
-  )
-  from public.reports r
-  where upper(r.report_ref) = upper(trim(p_report_ref))
-    and r.tracking_hash = p_tracking_hash
-  limit 1;
-$$;
-
-revoke all on function public.submit_civora_report(text,text,text,text,text,text,double precision,double precision,text) from public;
-grant execute on function public.submit_civora_report(text,text,text,text,text,text,double precision,double precision,text) to anon;
-revoke execute on function public.submit_civora_report(text,text,text,text,text,text,double precision,double precision,text) from authenticated;
-revoke all on function public.track_civora_report(text,text) from public;
-grant execute on function public.track_civora_report(text,text) to anon;
-revoke execute on function public.track_civora_report(text,text) from authenticated;
-
--- The two public SECURITY DEFINER RPCs above are intentionally callable by anon only.
--- Submission must insert despite RLS; tracking returns data only when the private token hash matches.
-
--- Ensure reports appear in Supabase Realtime (safe to run repeatedly).
-do $$
-begin
-  if not exists (
-    select 1 from pg_publication_tables
-    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'reports'
-  ) then
-    alter publication supabase_realtime add table public.reports;
-  end if;
-end $$;
-
--- IMPORTANT: create the first administrator in Supabase Auth, then run:
--- insert into public.profiles (id, role)
--- select id, 'admin' from auth.users where email = 'YOUR_ADMIN_EMAIL';
--- Never expose your service_role key in the frontend or repository.
- then
-    raise exception 'Please provide a valid email address';
-  end if;
-  if (p_latitude is null) <> (p_longitude is null) then
-    raise exception 'Both map coordinates must be provided together';
-  end if;
-  if p_latitude is not null and (p_latitude < -90 or p_latitude > 90 or p_longitude < -180 or p_longitude > 180) then
-    raise exception 'Invalid map coordinates';
-  end if;
-
-  v_ref := 'CIV-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));
-  insert into public.reports(report_ref,tracking_hash,category,severity,location,description,contact_name,contact_email,latitude,longitude)
-  values(v_ref,p_tracking_hash,p_category,p_severity,trim(p_location),trim(p_description),nullif(trim(p_contact_name),''),nullif(trim(p_contact_email),''),p_latitude,p_longitude)
   returning id into v_id;
   return jsonb_build_object('report_ref',v_ref,'id',v_id,'status','Received');
 end;
