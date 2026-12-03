@@ -33,8 +33,8 @@ No paid domain is required. Use the free `*.pages.dev` address provided by Cloud
 ## 1. Create the Supabase project
 
 1. The linked SafeCity Supabase project is already created and the initial schema has been applied.
-2. The frontend configuration in `js/config.js` is already connected to that project using its public publishable key.
-3. If you create a fresh Supabase project later, open **SQL Editor**, run `supabase/schema.sql`, then replace the URL and publishable key in `js/config.js`.
+2. The frontend configuration in `config.js` is already connected to that project using its public publishable key.
+3. If you create a fresh Supabase project later, open **SQL Editor**, run `schema.sql`, then replace the URL and publishable key in `config.js`.
 
 ```js
 window.CIVORA_CONFIG = {
@@ -127,7 +127,7 @@ SafeCity/
 
 ## Troubleshooting
 
-- **“Connect your free Supabase project first”** — replace placeholders in `js/config.js`.
+- **“Connect your free Supabase project first”** — replace placeholders in `config.js`.
 - **Admin sign-in works but access is denied** — verify the authenticated user's UUID has a row in `public.profiles` with `role = 'admin'`.
 - **Reports do not appear in the admin console** — check that `schema.sql` ran successfully and the admin user has the correct role.
 - **Realtime does not refresh** — confirm `reports` is included in the `supabase_realtime` publication; the SQL script attempts to add it.
