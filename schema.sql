@@ -39,6 +39,8 @@ create table if not exists public.report_status_history (
 create index if not exists reports_created_at_idx on public.reports(created_at desc);
 create index if not exists reports_status_idx on public.reports(status);
 create index if not exists reports_category_idx on public.reports(category);
+create index if not exists report_status_history_report_id_idx on public.report_status_history(report_id);
+create index if not exists report_status_history_changed_by_idx on public.report_status_history(changed_by);
 
 create or replace function public.set_report_updated_at()
 returns trigger language plpgsql set search_path = pg_catalog, public as $$
