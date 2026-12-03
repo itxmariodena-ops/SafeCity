@@ -107,6 +107,7 @@ OpenStreetMap map tiles are provided under the OpenStreetMap tile usage policy a
 SafeCity/
 ├── index.html
 ├── admin.html
+├── privacy.html
 ├── styles.css
 ├── logo.svg
 ├── favicon.svg
