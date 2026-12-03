@@ -33,3 +33,14 @@
 .privacy-document h2:first-of-type{margin-top:22px}
 .privacy-document p{color:#64748b;font-size:.93rem;line-height:1.8;margin:0}
 .privacy-updated{border-top:1px solid var(--line);padding-top:18px;margin-top:30px!important;font-size:.8rem!important}
+
+/* Per-report status audit trail */
+.history-details{margin-top:8px;font-size:.72rem;color:#9babc0}
+.history-details summary{cursor:pointer;color:#8fb4ff;font-weight:700;list-style-position:inside}
+.history-content{margin-top:7px;max-width:230px}
+.history-list{list-style:none;margin:0;padding:0 0 0 10px;border-left:1px solid #344760}
+.history-list li{position:relative;padding:0 0 12px 10px}
+.history-list li:before{content:"";position:absolute;left:-14px;top:5px;width:7px;height:7px;border-radius:50%;background:#79a9ff}
+.history-list li:last-child{padding-bottom:2px}
+.history-transition{display:block;color:#dce7f6;font-weight:700}
+.history-error{display:block;color:#ff9da5;font-size:.72rem;overflow-wrap:anywhere}
