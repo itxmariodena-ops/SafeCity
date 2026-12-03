@@ -8,6 +8,6 @@
     toast(message){const el=document.getElementById('toast');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(window.__civoraToast);window.__civoraToast=setTimeout(()=>el.classList.remove('show'),3200);},
     id(){const a=new Uint8Array(24);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('');},
     async hash(value){const bytes=new TextEncoder().encode(value);const digest=await crypto.subtle.digest('SHA-256',bytes);return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');},
-    configuredMessage(){return 'Connect your free Supabase project first: add its Project URL and public key to config.js. The database schema is already installed for this project.';}
+    configuredMessage(){if(!cfg.SUPABASE_URL||!cfg.SUPABASE_ANON_KEY||cfg.SUPABASE_URL.includes('YOUR-')||cfg.SUPABASE_ANON_KEY.includes('YOUR_'))return 'Supabase is not configured. Add the project URL and public publishable key to config.js.';if(!window.supabase?.createClient)return 'The Supabase client library did not load. Check your connection or try again.';return 'The SafeCity database connection is not ready. Please refresh and try again.';}
   };
 })();
