@@ -26,3 +26,10 @@
  .table-summary{padding:10px 14px;font-size:.69rem}
 }
 @media(max-width:520px){.credential-panel{grid-template-columns:1fr}.credential-panel .btn{grid-column:auto}.hint-row{flex-direction:column;gap:2px}}
+
+/* Privacy notice layout */
+.privacy-document{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,42px)}
+.privacy-document h2{font-size:1.12rem;margin:28px 0 7px;letter-spacing:-.3px}
+.privacy-document h2:first-of-type{margin-top:22px}
+.privacy-document p{color:#64748b;font-size:.93rem;line-height:1.8;margin:0}
+.privacy-updated{border-top:1px solid var(--line);padding-top:18px;margin-top:30px!important;font-size:.8rem!important}
