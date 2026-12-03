@@ -40,7 +40,9 @@ begin
     raise exception 'Please provide your name (2 to 100 characters)';
   end if;
   if p_contact_email is null or char_length(trim(p_contact_email)) > 180
-     or trim(p_contact_email) !~* '^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}
+     or trim(p_contact_email) !~* $email$^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$email$ then
+    raise exception 'Please provide a valid email address';
+  end if;
   if (p_latitude is null) <> (p_longitude is null) then
     raise exception 'Both map coordinates must be provided together';
   end if;
