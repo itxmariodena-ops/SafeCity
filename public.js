@@ -4,8 +4,7 @@
  const descriptionInput=$('description'),descriptionCount=$('descriptionCount');
  function updateDescriptionCount(){if(descriptionCount)descriptionCount.textContent=`${descriptionInput.value.length.toLocaleString()} / 1,800`;}
  descriptionInput.addEventListener('input',updateDescriptionCount);updateDescriptionCount();
- $('reportForm').addEventListener('input',()=>{if(!$('reportCredentials').classList.contains('hidden')){$('reportCredentials').classList.add('hidden');$('reportCredentials').innerHTML='';}});
- const nav=$('navlinks'),toggle=$('mobileToggle');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+  const nav=$('navlinks'),toggle=$('mobileToggle');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
  document.querySelectorAll('.service-card').forEach(card=>card.addEventListener('click',()=>{$('category').value=card.dataset.kind;$('report').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('location').focus(),450);}));
  let map=null,marker=null;
  if(window.L){map=L.map('incidentMap',{scrollWheelZoom:false}).setView([30.3753,69.3451],5);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);map.on('click',e=>setPoint(e.latlng.lat,e.latlng.lng));}else{$('mapHint').textContent='Map unavailable. Enter the incident location in the field above.';}
